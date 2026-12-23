@@ -39,8 +39,8 @@ lvh::GamepadState make_state(const json& message) {
     lvh::GamepadButton::x, lvh::GamepadButton::y
   };
   for (std::size_t i = 0; i < face.size(); ++i) state.buttons.set(face[i], button_value(buttons, i) >= 0.5F);
-  state.buttons.set(lvh::GamepadButton::left_bumper, button_value(buttons, 4) >= 0.5F);
-  state.buttons.set(lvh::GamepadButton::right_bumper, button_value(buttons, 5) >= 0.5F);
+  state.buttons.set(lvh::GamepadButton::left_shoulder, button_value(buttons, 4) >= 0.5F);
+  state.buttons.set(lvh::GamepadButton::right_shoulder, button_value(buttons, 5) >= 0.5F);
   state.buttons.set(lvh::GamepadButton::back, button_value(buttons, 8) >= 0.5F);
   state.buttons.set(lvh::GamepadButton::start, button_value(buttons, 9) >= 0.5F);
   state.buttons.set(lvh::GamepadButton::left_stick, button_value(buttons, 10) >= 0.5F);
