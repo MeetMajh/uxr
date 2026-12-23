@@ -1,0 +1,41 @@
+{
+  "name": "universal-experience-runtime",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Platform-neutral interactive application delivery and live experience infrastructure",
+  "workspaces": [
+    "apps/control-plane",
+    "apps/demo-web",
+    "apps/device-bridge",
+    "packages/contracts",
+    "packages/web-sdk"
+  ],
+  "scripts": {
+    "predev": "npm run build --workspace @uxr/contracts && npm run build --workspace @uxr/web-sdk",
+    "pretypecheck": "npm run build --workspace @uxr/contracts && npm run build --workspace @uxr/web-sdk",
+    "dev": "concurrently -k -n control,web -c blue,green \"npm:dev:control\" \"npm:dev:web\"",
+    "dev:control": "npm --workspace @uxr/control-plane run dev",
+    "dev:web": "npm --workspace @uxr/demo-web run dev",
+    "build": "npm run build --workspace @uxr/contracts && npm run build --workspace @uxr/web-sdk && npm run build --workspace @uxr/control-plane && npm run build --workspace @uxr/demo-web",
+    "typecheck": "npm run typecheck --workspace @uxr/contracts && npm run typecheck --workspace @uxr/web-sdk && npm run typecheck --workspace @uxr/control-plane && npm run typecheck --workspace @uxr/demo-web",
+    "start": "npm run start --workspace @uxr/control-plane",
+    "test:device-bridge": "npm run test:device-bridge --workspace @uxr/control-plane",
+    "test:contracts": "npm run build --workspace @uxr/contracts && node --test packages/contracts/test/*.test.mjs",
+    "start:device-bridge": "npm run start --workspace @uxr/device-bridge",
+    "package:windows-bridge": "npm run package:win --workspace @uxr/device-bridge",
+    "package:mac-bridge": "npm run build --workspace @uxr/contracts && npm run build --workspace @uxr/web-sdk && npm run package:mac --workspace @uxr/device-bridge",
+    "build:mac-helper": "npm run build:mac-helper --workspace @uxr/device-bridge",
+    "build:windows-input-helper": "npm run build:input-helper --workspace @uxr/device-bridge",
+    "dev:device-bridge": "npm run start:dev --workspace @uxr/device-bridge",
+    "package:mac-bridge:signed": "npm run build --workspace @uxr/contracts && npm run build --workspace @uxr/web-sdk && npm run package:mac:signed --workspace @uxr/device-bridge",
+    "ci:mac-native": "npm run build:mac-helper --workspace @uxr/device-bridge"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=10"
+  }
+}

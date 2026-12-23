@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: Universal Experience Runtime Control Plane API
+  version: 0.2.0
+  description: Platform-neutral resource registry and interactive session orchestration API.
+servers:
+  - url: http://localhost:8787
+security:
+  - bearerAuth: []
+paths:
+  /healthz:
+    get:
+      security: []
+      summary: Health check
+      responses:
+        '200': { description: Healthy }
+  /v1/capabilities:
+    get:
+      security: []
+      summary: Adapter capabilities and readiness
+      responses:
+        '200': { description: Adapter registry }
+  /v1/resources:
+    get:
+      summary: List resources visible to the organization
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200': { description: Resource manifests }
+    post:
+      summary: Register an organization-owned resource manifest
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ResourceManifest' }
+      responses:
+        '201': { description: Registered manifest; persistence depends on configured resource repository }
+        '403': { description: Organization administrator required }
+        '400': { description: Manifest validation failed }
+  /v1/resources/{resourceId}:
+    get:
+      summary: Get one resource manifest
+      parameters:
+        - in: path
+          name: resourceId
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200': { description: Resource manifest }
+        '404': { description: Resource not visible }
+  /v1/sessions:
+    post:
+      summary: Create an interactive resource session
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resourceId]
+              properties:
+                resourceId: { type: string }
+                metadata: { type: object, additionalProperties: true }
+      responses:
+        '201': { description: Session and short-lived host/player tickets }
+        '409': { description: Resource, rights or adapter not launchable }
+  /v1/sessions/{id}:
+    get:
+      summary: Read an organization-scoped session
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200': { description: Session state }
+        '404': { description: Session not found }
+  /v1/sessions/{id}/stop:
+    post:
+      summary: Stop a session
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200': { description: Session ended }
+        '403': { description: Owner or administrator required }
+  /v1/stream-config:
+    get:
+      security: []
+      summary: Get ICE configuration using a short-lived stream ticket
+      parameters:
+        - in: query
+          name: ticket
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: ICE server configuration }
+  /v1/signaling:
+    get:
+      security: []
+      summary: WebSocket signaling endpoint (offer/answer/ICE)
+      description: Upgrade to WebSocket and provide a short-lived role-specific ticket.
+      parameters:
+        - in: query
+          name: ticket
+          required: true
+          schema: { type: string }
+      responses:
+        '101': { description: WebSocket upgrade }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    OrganizationId:
+      in: header
+      name: x-organization-id
+      required: false
+      schema: { type: string }
+      description: Must be among organization memberships in the verified access token.
+  schemas:
+    ResourceManifest:
+      type: object
+      required: [schemaVersion, resourceId, name, description, resourceType, tags, execution, delivery, interaction, rights, availability]
+      properties:
+        schemaVersion: { const: '1.0' }
+        resourceId: { type: string, minLength: 2, maxLength: 120 }
+        name: { type: string, minLength: 2, maxLength: 160 }
+        description: { type: string, maxLength: 2000 }
+        resourceType: { type: string, enum: [game, business_application, browser_application, remote_workspace, conference, workshop, broadcast, immersive_experience] }
+        tags: { type: array, items: { type: string } }
+        execution: { type: object, required: [adapter, runtime, profile] }
+        delivery: { type: object, required: [mode, transports] }
+        interaction: { type: object, required: [inputs, clipboard, fileTransfer, recording] }
+        rights: { type: object, required: [status, basis] }
+        availability: { type: string, enum: [available, planned, disabled] }

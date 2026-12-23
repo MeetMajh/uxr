@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https: http: ws: wss:; media-src 'self' blob:;"><title>UXR Device Bridge</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <main class="app">
+    <header><div class="brand"><div class="logo">UX</div><div><span class="eyebrow">UNIVERSAL EXPERIENCE RUNTIME</span><h1>Device Bridge</h1></div></div><span id="connection" class="pill">Not paired</span></header>
+    <section class="card" id="pair-card">
+      <div class="section-title"><div><span class="eyebrow">DEVICE ENROLLMENT</span><h2>Connect this computer</h2></div><span class="step">01</span></div>
+      <p>Generate a one-time pairing code from your UXR organization dashboard, then enter it below. The device credential is stored encrypted using OS-protected encrypted storage.</p>
+      <label>Control plane API origin<input id="api-origin" value="http://localhost:8787" spellcheck="false"></label>
+      <label>Pairing code<input id="pair-code" placeholder="A1B2-C3D4-E5F6" autocomplete="one-time-code"></label>
+      <label>Device name<input id="device-name" placeholder="My computer" maxlength="100"></label>
+      <button id="pair-button" class="primary">Pair this computer</button>
+      <p class="hint" id="pair-status" role="status">The code can be used once and expires after five minutes.</p>
+    </section>
+    <section class="card" id="mac-permissions-card" hidden>
+      <div class="section-title"><div><span class="eyebrow">macOS PRIVACY PERMISSIONS</span><h2>Allow capture and remote input</h2></div><span class="step">OS</span></div>
+      <p>macOS requires explicit permission before UXR can capture a selected application window or send remote keyboard and pointer input. UXR does not bypass these controls.</p>
+      <div id="mac-permissions-status" class="hint">Checking macOS permissions…</div>
+      <div class="actions">
+        <button id="mac-screen-settings">Screen Recording settings</button>
+        <button id="mac-accessibility-request">Request Accessibility</button>
+        <button id="mac-accessibility-settings">Accessibility settings</button>
+      </div>
+      <p class="hint">After changing permissions, quit and reopen UXR Device Bridge if macOS does not apply the change immediately.</p>
+    </section>
+    <section class="card" id="device-card" hidden>
+      <div class="section-title"><div><span class="eyebrow">PAIRED DEVICE</span><h2 id="device-label">This computer</h2></div><span class="step">02</span></div>
+      <div class="status-line"><span class="dot"></span><span id="agent-status">Connected to UXR. Waiting for a session.</span></div>
+      <div class="settings-row"><label class="check"><input id="start-at-login" type="checkbox"> Start UXR when I sign in (runs in the background)</label><span id="version-label" class="hint"></span></div>
+      <div class="session-box" id="session-box" hidden>
+        <span class="eyebrow">INCOMING SESSION</span><h3 id="resource-name">Application session</h3><p id="session-details">Select the application window to share.</p>
+        <div id="launch-approved-row" class="launch-row" hidden><button id="launch-approved-app" class="primary">Launch approved application on this PC</button><span class="hint">The local user must approve the launch.</span></div>
+        <label>Application window<select id="window-list"><option value="">Choose an open window…</option></select></label>
+        <label class="check"><input id="capture-audio" type="checkbox"> Capture system audio (may include other apps; experimental)</label>
+        <div class="actions"><button id="refresh-windows">Refresh windows</button><button id="start-session" class="primary">Start streaming selected window</button></div>
+      </div>
+      <button id="unpair-button" class="danger">Unpair this computer</button>
+    </section>
+    <section class="card" id="application-library" hidden>
+      <div class="section-title"><div><span class="eyebrow">LOCAL APPLICATION CATALOGUE</span><h2>Application library</h2></div><button id="refresh-apps">Scan and sync</button></div>
+      <p>UXR discovers installed applications supported by this operating system. Executable paths stay on this PC. An organization owner/admin must approve an app before a remote session can request it.</p>
+      <div id="application-summary" class="hint">Not scanned yet.</div>
+      <div id="application-list" class="application-list"></div>
+      <div class="hint">Inventory is not a license grant. The organization remains responsible for application and account permissions.</div>
+    </section>
+    <section class="card" id="update-card" hidden>
+      <div class="section-title"><div><span class="eyebrow">HOST MAINTENANCE</span><h2>Updates</h2></div><button id="check-updates">Check for updates</button></div>
+      <p id="update-status" class="hint">Updates are checked securely from the configured release feed.</p>
+      <div class="actions"><button id="download-update" hidden>Download update</button><button id="install-update" class="primary" hidden>Install and restart</button></div>
+    </section>
+    <section class="card warning"><strong>Privacy and control</strong><p>Only the application window you select is captured. The agent does not expose an inbound network port, execute remote shell commands, browse your files, or record local keyboard activity. Remote keyboard/mouse input requires local OS permissions and is supported only while the selected application remains in the foreground. On macOS, grant Screen Recording and Accessibility permissions in System Settings. Virtual gamepad emulation depends on an OS-specific provider; the Mac provider is not included in this release. You can stop the session locally at any time.</p></section>
+    <footer>UXR Device Bridge · Cross-platform desktop host · Windows 10/11 · macOS 12.3+</footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

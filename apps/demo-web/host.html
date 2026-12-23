@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#090d18"><title>UXR Browser Execution Host</title></head>
+<body style="margin:0;background:#090d18;color:#e8efff;font:14px system-ui;display:grid;min-height:100vh;place-items:center">
+  <main style="width:min(96vw,1280px);padding:18px;box-sizing:border-box">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#aab9d7"><strong>UXR · BROWSER EXECUTION HOST</strong><span id="state">Starting original sample runtime…</span></header>
+    <canvas id="game" width="1280" height="720" style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid #26365d;background:#101a39"></canvas>
+    <p style="color:#8496bd">This host runs original sample content in the browser and sends its own canvas stream to the Universal Player. It does not capture the desktop.</p>
+  </main>
+  <script type="module" src="/src/host.ts"></script>
+</body>
+</html>

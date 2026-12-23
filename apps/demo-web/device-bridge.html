@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18"><title>UXR · Device Bridge</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <main class="shell" style="max-width:920px;margin:48px auto;padding:24px">
+    <header class="topbar"><div><span class="eyebrow">UNIVERSAL EXPERIENCE RUNTIME</span><h1>UXR Device Bridge</h1><p>Pair a Windows or Mac computer you control and make its selected application available as an interactive session.</p></div><a href="/">Back to demo ↗</a></header>
+    <section class="panel" style="padding:24px;margin-top:24px">
+      <h2>Control plane connection</h2>
+      <label>API origin<input id="api-origin" value="http://localhost:8787"></label>
+      <label>Access token<input id="access-token" type="password" value="dev:demo-user:demo-organization"></label>
+      <label>Organization ID<input id="organization-id" value="demo-organization"></label>
+      <button id="save-config" class="primary">Apply connection</button>
+    </section>
+    <section class="panel" style="padding:24px;margin-top:16px">
+      <div class="section-heading"><div><span class="eyebrow">ENROLLMENT</span><h2>Pair a Windows or Mac computer</h2></div><button id="create-code" class="primary">Generate pairing code</button></div>
+      <p id="pair-status" role="status">Generate a one-time code, then enter it in the UXR Device Bridge app.</p>
+      <div id="pair-code" class="pair-code" hidden></div>
+      <p class="muted">Codes expire after five minutes and can be used once. The device secret is only shown to the Windows app.</p>
+    </section>
+    <section class="panel" style="padding:24px;margin-top:16px">
+      <div class="section-heading"><div><span class="eyebrow">REGISTERED DEVICES</span><h2>My devices</h2></div><button id="refresh-devices">Refresh</button></div>
+      <div id="device-list" class="device-list"><p class="muted">No devices loaded.</p></div>
+    </section>
+    <p class="muted" style="margin:24px 4px">Production deployments must set `STORAGE_MODE=supabase` and apply migrations 001–003. The default in-memory registry is for local development only. Verify migrations, service-role permissions and recovery across API restarts before a customer pilot.</p>
+  </main>
+  <script type="module" src="/src/device-bridge.ts"></script>
+</body>
+</html>

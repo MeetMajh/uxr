@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "resourceId": "windows-user-application",
+  "name": "User-authorized Windows application",
+  "description": "Capture and interact with one application window selected locally by the owner of a paired Windows device.",
+  "resourceType": "remote_workspace",
+  "tags": ["windows", "bring-your-own-device", "remote-application"],
+  "execution": {
+    "adapter": "device-bridge",
+    "runtime": "windows",
+    "profile": "paired-window-capture"
+  },
+  "delivery": {
+    "mode": "interactive",
+    "transports": ["webrtc"],
+    "targetFrameRate": 60,
+    "maxParticipants": 1,
+    "spectatorMode": false
+  },
+  "interaction": {
+    "inputs": ["keyboard", "pointer", "touch"],
+    "clipboard": "disabled",
+    "fileTransfer": false,
+    "recording": "disabled"
+  },
+  "rights": {
+    "status": "approved",
+    "basis": "user_authorized_device",
+    "evidenceReference": "Device-owner pairing and per-session selected-window consent; software and game licensing remains the user's responsibility."
+  },
+  "availability": "available"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@uxr/device-bridge",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Cross-platform Windows and macOS companion agent for UXR",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "electron . --enable-logging",
+    "package:win": "npm run build:input-helper && npm run build:gamepad-helper && electron-builder --config electron-builder.config.cjs --win nsis --x64",
+    "build:input-helper": "dotnet publish native/UxrInput/UxrInput.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o native/publish",
+    "build:gamepad-helper": "powershell -NoProfile -ExecutionPolicy Bypass -File native/build-gamepad-helper.ps1",
+    "package:win:signed": "powershell -NoProfile -ExecutionPolicy Bypass -File native/package-signed-release.ps1",
+    "package:mac": "npm run build:mac-helper && electron-builder --config electron-builder.config.cjs --mac --universal",
+    "build:mac-helper": "bash native/mac/build-mac-helper.sh",
+    "package:mac:signed": "UXR_MAC_RELEASE_BUILD=1 npm run build:mac-helper && UXR_MAC_RELEASE_BUILD=1 electron-builder --config electron-builder.config.cjs --mac --universal"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  }
+}

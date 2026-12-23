@@ -1,0 +1,9 @@
+{
+  "name": "@uxr/demo-web",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "typecheck": "tsc -p tsconfig.json --noEmit", "preview": "vite preview --host 0.0.0.0 --port 4173" },
+  "dependencies": { "@uxr/contracts": "0.2.0", "@uxr/web-sdk": "0.2.0" },
+  "devDependencies": { "vite": "^6.3.5", "typescript": "^5.8.3" }
+}

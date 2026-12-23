@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*.local
+.DS_Store
+coverage/
+
+
+# Platform-specific native build outputs
+apps/device-bridge/release/
+apps/device-bridge/native/publish/
+apps/device-bridge/native/gamepad-publish/
+apps/device-bridge/native/mac/build/
+apps/device-bridge/native/mac/publish/
+apps/device-bridge/native/mac/gamepad-build/
+apps/device-bridge/native/mac/gamepad-publish/

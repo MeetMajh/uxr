@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0",
+  "resourceId": "neon-runner",
+  "name": "Neon Runner",
+  "description": "Original browser-native arcade sample used to validate interactive session delivery.",
+  "resourceType": "game",
+  "tags": ["arcade", "demo", "controller", "touch"],
+  "owner": { "organizationId": "demo-organization", "publisher": "UXR Sample Content" },
+  "execution": { "adapter": "browser-peer", "runtime": "browser", "profile": "browser-60fps" },
+  "delivery": { "mode": "interactive", "transports": ["webrtc"], "targetFrameRate": 60, "maxParticipants": 1, "spectatorMode": false },
+  "interaction": { "inputs": ["keyboard", "pointer", "touch", "gamepad"], "clipboard": "disabled", "fileTransfer": false, "recording": "disabled" },
+  "rights": { "status": "approved", "basis": "original_content", "evidenceReference": "UXR-original-sample-content-v1" },
+  "availability": "available",
+  "metadata": { "demoOnly": true }
+}

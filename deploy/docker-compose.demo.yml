@@ -1,0 +1,20 @@
+services:
+  control-plane:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.control-plane
+    env_file: ../.env
+    environment:
+      PORT: 8787
+      HOST: 0.0.0.0
+      WEB_ORIGIN: http://localhost:4173
+      API_PUBLIC_ORIGIN: http://localhost:8787
+    ports:
+      - "8787:8787"
+  demo-web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.demo-web
+    depends_on: [control-plane]
+    ports:
+      - "4173:4173"

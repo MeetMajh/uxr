@@ -1,0 +1,61 @@
+name: UXR CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  common:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run test:contracts
+      - run: npm run test:device-bridge
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Compile macOS native helper (universal)
+        if: runner.os == 'macOS'
+        run: |
+          npm run build:mac-helper --workspace @uxr/device-bridge
+          lipo -info apps/device-bridge/native/mac/publish/UxrMacHelper.app/Contents/MacOS/UxrMacHelper
+          codesign --verify --deep --strict apps/device-bridge/native/mac/publish/UxrMacHelper.app
+      - name: Package universal macOS DMG and ZIP
+        if: runner.os == 'macOS'
+        run: npm run package:mac-bridge
+      - name: Verify universal macOS artifacts
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          test -n "$(find apps/device-bridge/release -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -n "$(find apps/device-bridge/release -maxdepth 1 -name '*.zip' -print -quit)"
+      - name: Upload unsigned macOS build artifacts
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: uxr-device-bridge-macos-universal
+          path: apps/device-bridge/release/*
+          if-no-files-found: error
+      - name: Package Windows NSIS installer
+        if: runner.os == 'Windows'
+        run: npm run package:windows-bridge
+      - name: Verify Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem apps/device-bridge/release -Filter '*Setup.exe' -File | Select-Object -First 1
+          if (-not $installer) { throw 'Windows NSIS installer was not produced.' }
+          Write-Host "Built Windows installer: $($installer.FullName)"
+      - name: Upload Windows installer
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: uxr-device-bridge-windows-x64
+          path: apps/device-bridge/release/*
+          if-no-files-found: error
