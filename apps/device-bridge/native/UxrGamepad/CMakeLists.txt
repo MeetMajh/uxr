@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.25)
 project(uxr_gamepad LANGUAGES CXX)
 
 include(FetchContent)
+
+# One C++ runtime for the helper and everything it links: static, so the
+# helper runs on a host without the Visual C++ redistributable installed.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
