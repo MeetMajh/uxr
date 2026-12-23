@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15-intel]  # Intel Mac pool: the arm64 pool kept refusing jobs (runs 3-4); the app is built universal either way
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
