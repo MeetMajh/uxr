@@ -11,8 +11,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm install
@@ -37,7 +37,7 @@ jobs:
           test -n "$(find apps/device-bridge/release -maxdepth 1 -name '*.zip' -print -quit)"
       - name: Upload unsigned macOS build artifacts
         if: runner.os == 'macOS'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: uxr-device-bridge-macos-universal
           path: apps/device-bridge/release/*
@@ -54,7 +54,7 @@ jobs:
           Write-Host "Built Windows installer: $($installer.FullName)"
       - name: Upload Windows installer
         if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: uxr-device-bridge-windows-x64
           path: apps/device-bridge/release/*
